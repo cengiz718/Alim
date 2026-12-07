@@ -18,10 +18,10 @@ class AppState(ctx: Context) {
     }
 
     var dnsUrl by mutableStateOf(sp.getString("dns", "") ?: "")
-    var city by mutableStateOf(sp.getString("city", "Istanbul") ?: "Istanbul")
+    var city by mutableStateOf(sp.getString("city", "Adiyaman") ?: "Adiyaman")
     var country by mutableStateOf(sp.getString("country", "Turkey") ?: "Turkey")
-    var lat by mutableStateOf(sp.getString("lat", "41.01")!!.toDouble())
-    var lon by mutableStateOf(sp.getString("lon", "28.97")!!.toDouble())
+    var lat by mutableStateOf((sp.getString("lat", "37.7648")?.toDoubleOrNull() ?: 37.7648))
+    var lon by mutableStateOf((sp.getString("lon", "38.2786")?.toDoubleOrNull() ?: 38.2786))
     var newsUrl by mutableStateOf(sp.getString("news", "https://feeds.bbci.co.uk/turkce/rss.xml") ?: "")
     var nowPlaying by mutableStateOf<Item?>(null)
 
